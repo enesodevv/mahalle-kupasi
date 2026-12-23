@@ -2,7 +2,7 @@
 
 Tarayıcıda çalışan, beşe beş, faulsüz pixel futbol oyunu. Kurulum ve derleme gerektirmez.
 
-Oyna: https://mahalle-kupasi.enesodev.com
+Oyna: https://mahallekupasi.enesodev.com
 
 ## Çalıştırma
 

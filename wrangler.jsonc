@@ -4,5 +4,9 @@
   "assets": { "directory": "./oyun" },
   "workers_dev": false,
   "preview_urls": false,
-  "routes": [{ "pattern": "mahalle-kupasi.enesodev.com", "custom_domain": true }]
+  "routes": [
+    { "pattern": "mahallekupasi.enesodev.com", "custom_domain": true },
+    // Eski adres: daha önce paylaşılan linkler çalışmaya devam etsin
+    { "pattern": "mahalle-kupasi.enesodev.com", "custom_domain": true }
+  ]
 }
