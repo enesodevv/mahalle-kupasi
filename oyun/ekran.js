@@ -2,7 +2,7 @@
 const $=i=>document.getElementById(i),cv=$('cv'),cx=cv.getContext('2d');
 let buf,bg,VW=400,VH=240,cam={x:W/2,y:MID},mode='menu',paused=false,replay=null,banT=0,sayT=0,portrait=false,conf={team:0,team2:1,lvl:1},cup=null,car=null,pen=null,wins=0,seenHow=false;
 const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage['ll_'+k]??'null');localStorage['ll_'+k]=JSON.stringify(v)}catch(e){return null}};
-conf={...conf,...store('conf')};cup=store('cup');car=store('car');wins=store('wins')||0;seenHow=!!store('how');
+seenHow=!!store('how');
 const touchDev=matchMedia('(pointer:coarse)').matches;let touch=touchDev;
 function resize(){const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,3);portrait=h>w*1.15;const ch=portrait&&touch&&mode==='play'?h-190:h;cv.style.width=w+'px';cv.style.height=ch+'px';cv.width=w*d;cv.height=ch*d;const s=Math.max(1,Math.round(Math.min(cv.height/290,cv.width/(portrait?250:370))));VW=Math.ceil(cv.width/s);VH=Math.ceil(cv.height/s);[buf,bg]=mk(VW,VH);cv._s=s}
 addEventListener('resize',resize);
@@ -112,7 +112,7 @@ function finish(){$('ban').textContent='';const m=M,o=m.o,s=m.score,w=s[0]>s[1]?
    else{cup.r++;cup.rs[cup.r]=[];for(let i=0;i<W2.length;i+=2)cup.rs[cup.r].push([W2[i],W2[i+1]]);ti='Tur atladın!';btn='<button class="hot" data-f data-do="bracket">Sıradaki tur</button>'}}store('cup',cup)}
  const dg=o.kind==='duo'?'':matchDay(m,!w);if(o.kind==='car'){const q=carEnd(m,!w);ti=q.ti;ex=q.ex;btn=q.btn}
  const row=(a,n,b)=>`<div>${a}</div><div>${n}</div><div>${b}</div>`;
- screen(`<h2>${ti}</h2>${ex}${dg}<p>${esc(m.T[0].n)} - ${esc(m.T[1].n)}</p><div class="res">${s[0]}-${s[1]}</div>${gl?`<p>Maçın yıldızı: ${gl[0]}, ${gl[1]} gol</p>`:''}<div class="tb">${row(m.stat.sh[0],'Şut',m.stat.sh[1])}${row('%'+ps,'Topa sahip olma',(100-ps)+'%'.replace('%','')&&'%'+(100-ps))}${row(m.stat.tk[0],'Top kapma',m.stat.tk[1])}${row(m.stat.sv[0],'Kurtarış',m.stat.sv[1])}</div><div class="menu">${btn}</div>`);
+ screen(`<h2>${ti}</h2>${ex}${dg}<p>${esc(m.T[0].n)} - ${esc(m.T[1].n)}</p><div class="res">${s[0]}-${s[1]}</div>${gl?`<p>Maçın yıldızı: ${esc(gl[0])}, ${gl[1]} gol</p>`:''}<div class="tb">${row(m.stat.sh[0],'Şut',m.stat.sh[1])}${row('%'+ps,'Topa sahip olma',(100-ps)+'%'.replace('%','')&&'%'+(100-ps))}${row(m.stat.tk[0],'Top kapma',m.stat.tk[1])}${row(m.stat.sv[0],'Kurtarış',m.stat.sv[1])}</div><div class="menu">${btn}</div>`);
  const c=$('cupc');if(c){const g=c.getContext('2d'),r=(q,x,y,a,b)=>{g.fillStyle=q;g.fillRect(x,y,a,b)};const y='#ffd23f',d='#e09a20';r(y,8,3,16,12);r(y,10,15,12,3);r(y,4,5,4,2);r(y,4,5,2,8);r(y,4,11,5,2);r(y,24,5,4,2);r(y,26,5,2,8);r(y,23,11,5,2);r(d,19,3,5,12);r('#fff',10,5,2,7);r(d,14,18,4,6);r('#7a3a12',9,24,14,7);r('#a65a22',9,24,14,2);const q=outline(c);g.drawImage(q,0,0)}}
 acts.again=()=>{const o=M.o;if(o.kind==='car')return acts.carGo();if(o.kind==='cup'){delete cup.done;cup.rs[cup.r][0].length=2;store('cup',cup)}play({a:o.a,b:o.b,ctrl:o.ctrl,lvl:o.lvl,kind:o.kind})};
 function events(m){for(const e of m.ev.splice(0)){if(m.o.demo)continue;if(e.say){$('say').textContent=e.say;sayT=3.6}if(e.ban)banner(e.ban,e.sub);if(e.goalEnd&&m.hist.length>200){const h=m.hist,q=h.length-(m.lastG||0);replay={f:h.slice(Math.max(0,q-125),q+38),i:0};m.hist=[];cam.x=replay.f[0].b.x;$('ban').textContent='';banT=0;$('say').textContent='Tekrar (geçmek için bir tuşa bas)';sayT=9}if(e.over){m.fin=1.6;banner('MAÇ BİTTİ')}}}
@@ -127,4 +127,4 @@ function tick(dt){const m=M;
  if(mode==='play'){const mn=pen?'Pen.':m.gold?'Altın':Math.min(90,m.t/m.len*90|0)+"'",k=m.score+mn+m.meter.map(v=>v*60|0);for(const t of[0,1]){const p=m.o.ctrl[t]&&m.ctrl[t];if(p&&p!==who[t]){who[t]=p;$('p'+t).querySelector('small').innerHTML=esc(p.n)+' '+tag(p.tr)}}if(k!==hudK){hudK=k;$('sc').textContent=m.score.join('-');$('clk').textContent=mn;for(const t of[0,1]){const e=$('p'+t);e.className='pb'+(m.meter[t]>=1?' full':'');e.querySelector('span').style.width=m.meter[t]*100+'%'}}setCrowd(paused?0:.05+m.exc*.13)}else setCrowd(0);
  if(!paused&&musOn&&m.st!=='over')music(mode!=='play')}
 // Bütün betikler yüklenmeden başlama: fontlar önbellekten anında gelebilir
-addEventListener('DOMContentLoaded',async()=>{resize();try{await Promise.race([Promise.all([document.fonts.load("8px 'Press Start 2P'",'AŞĞİ'),document.fonts.load("16px 'Jersey 15'",'AŞĞİ')]),new Promise(r=>setTimeout(r,1800))])}catch(e){}acts.home();requestAnimationFrame(frame)});
+addEventListener('DOMContentLoaded',async()=>{loadAll();resize();try{await Promise.race([Promise.all([document.fonts.load("8px 'Press Start 2P'",'AŞĞİ'),document.fonts.load("16px 'Jersey 15'",'AŞĞİ')]),new Promise(r=>setTimeout(r,1800))])}catch(e){}acts.home();requestAnimationFrame(frame)});

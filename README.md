@@ -39,6 +39,9 @@ Dokunmatik ekran ve oyun kolu desteği de var.
 - `oyun/gorev.js`: günlük görevler
 - `oyun/cizim.js`: pixel çizimler ve sahalar
 - `oyun/ses.js`: ses efektleri ve müzik
+- `oyun/kayit.js`: kayıtların açılışta denetlenmesi
+- `oyun/_headers`: güvenlik başlıkları
+- `sunucu/index.js`: http ziyaretçisini https'e yönlendirme
 - `oyun/ekran.js`: kamera, girdi, menüler
 
 ## Yayına alma

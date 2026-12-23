@@ -3,7 +3,7 @@ const DAYS=[[['gol',4,'4 gol at'],['win',1,'1 maç kazan'],['tk',10,'10 top kap'
 [['pg',2,'Mükemmel şutla 2 gol at'],['sg',2,'Süper şutla 2 gol at'],['win',3,'3 maç kazan'],['psv',3,'Penaltıda 3 kurtarış yap'],['pwin',1,'Bir penaltı serisi kazan']],
 [['vg',1,'Vole, kafa ya da röveşatayla gol at'],['cs',1,'Gol yemeden maç kazan'],['cb',1,'Geri düştüğün maçı kazan'],['w3',1,'Bir maçı 3 farkla kazan']]];
 const DPAY=[60,100,150],dkey=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
-function day(){const k=dkey();let g=store('gun')||{};if(g.k!==k){let h=7;for(const c of k)h=(h*31+c.charCodeAt(0))%100003;const s=g.last===dkey(-1)?g.s||0:0;g={k,p:[0,0,0],ix:DAYS.map((a,i)=>(h>>(i*3))%a.length),s,last:g.last,purse:g.purse||0};store('gun',g)}return g}
+function day(){const k=dkey();let g=fixDay(store('gun'));if(g.k!==k){let h=7;for(const c of k)h=(h*31+c.charCodeAt(0))%100003;const s=g.last===dkey(-1)?g.s||0:0;g={k,p:[0,0,0],ix:DAYS.map((a,i)=>(h>>(i*3))%a.length),s,last:g.last,purse:g.purse||0};store('gun',g)}return g}
 const dTask=(g,i)=>DAYS[i][g.ix[i]],dDone=g=>[0,1,2].filter(i=>g.p[i]>=dTask(g,i)[1]).length;
 function dPay(g,n){if(car){car.money+=n;store('car',car)}else g.purse+=n}
 // c: bu maçtaki sayılar. Değişen görevleri HTML olarak döndürür.
