@@ -126,4 +126,5 @@ function tick(dt){const m=M;
  render(m,dt);
  if(mode==='play'){const mn=pen?'Pen.':m.gold?'Altın':Math.min(90,m.t/m.len*90|0)+"'",k=m.score+mn+m.meter.map(v=>v*60|0);for(const t of[0,1]){const p=m.o.ctrl[t]&&m.ctrl[t];if(p&&p!==who[t]){who[t]=p;$('p'+t).querySelector('small').innerHTML=esc(p.n)+' '+tag(p.tr)}}if(k!==hudK){hudK=k;$('sc').textContent=m.score.join('-');$('clk').textContent=mn;for(const t of[0,1]){const e=$('p'+t);e.className='pb'+(m.meter[t]>=1?' full':'');e.querySelector('span').style.width=m.meter[t]*100+'%'}}setCrowd(paused?0:.05+m.exc*.13)}else setCrowd(0);
  if(!paused&&musOn&&m.st!=='over')music(mode!=='play')}
-(async()=>{resize();try{await Promise.race([Promise.all([document.fonts.load("8px 'Press Start 2P'",'AŞĞİ'),document.fonts.load("16px 'Jersey 15'",'AŞĞİ')]),new Promise(r=>setTimeout(r,1800))])}catch(e){}acts.home();requestAnimationFrame(frame)})();
+// Bütün betikler yüklenmeden başlama: fontlar önbellekten anında gelebilir
+addEventListener('DOMContentLoaded',async()=>{resize();try{await Promise.race([Promise.all([document.fonts.load("8px 'Press Start 2P'",'AŞĞİ'),document.fonts.load("16px 'Jersey 15'",'AŞĞİ')]),new Promise(r=>setTimeout(r,1800))])}catch(e){}acts.home();requestAnimationFrame(frame)});
