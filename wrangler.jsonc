@@ -1,0 +1,8 @@
+{
+  "name": "mahalle-kupasi",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./oyun" },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "mahalle-kupasi.enesodev.com", "custom_domain": true }]
+}

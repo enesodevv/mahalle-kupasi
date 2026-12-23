@@ -2,6 +2,8 @@
 
 Tarayıcıda çalışan, beşe beş, faulsüz pixel futbol oyunu. Kurulum ve derleme gerektirmez.
 
+Oyna: https://mahalle-kupasi.enesodev.com
+
 ## Çalıştırma
 
 ```bash
@@ -14,6 +16,8 @@ Sonra tarayıcıda `http://localhost:8437` adresini aç.
 
 - **Kariyer:** Kendi takımını kur, para kazan, oyuncularını geliştir, transfer yap. Dört semt, her birinde üç maç ve bir patron.
 - **Kupa:** Sekiz takımlı eleme.
+- **Penaltılar:** Beş atış, eşitlikte seri. Şut tuşuyla vurulur, yukarı/aşağı ile kurtarılır.
+- **Günlük görevler:** Her gün yenilenen üç görev, ödülü kariyer parası.
 - **Hızlı maç** ve aynı klavyede **2 kişilik**.
 
 ## Tuşlar
@@ -31,6 +35,16 @@ Dokunmatik ekran ve oyun kolu desteği de var.
 - `oyun/veri.js`: takımlar, özellikler, semtler, metinler
 - `oyun/mac.js`: maç motoru ve yapay zekâ
 - `oyun/kariyer.js`: kariyer modu
+- `oyun/penalti.js`: penaltı modu
+- `oyun/gorev.js`: günlük görevler
 - `oyun/cizim.js`: pixel çizimler ve sahalar
 - `oyun/ses.js`: ses efektleri ve müzik
 - `oyun/ekran.js`: kamera, girdi, menüler
+
+## Yayına alma
+
+Cloudflare Workers üzerinde durağan dosya olarak yayınlanır:
+
+```bash
+npx wrangler@4 deploy
+```
