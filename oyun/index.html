@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Mahalle Kupası</title>
+<meta name="claude:search" content="Mahalle Kupası is a Turkish pixel-art arcade football (soccer) game played in the browser. Pick one of eight teams named after neighbourhood shops and trades, pass, tackle, curl charged shots and fire super shots in a career with upgrades, transfers and boss matches, a 5-a-side cup, a quick match or a local two-player game. Bright retro stadium look with power-ups, replays and a pitch-invading cat; similar in spirit to Sensible Soccer and Nintendo World Cup.">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Press+Start+2P&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#2a1033;--red:#e0302e;--cream:#fff1d0;--mint:#7be0b0;--sun:#ffd23f;--big:'Press Start 2P',monospace}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--ink);color:var(--cream);font:400 21px/1.25 'Jersey 15',ui-monospace,monospace;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{image-rendering:pixelated;display:block}
+#cv{position:absolute;left:0;top:0}
+[hidden]{display:none!important}
+button{font:inherit;color:var(--ink);background:var(--cream);border:0;min-height:44px;padding:8px 18px;cursor:pointer;box-shadow:0 -4px 0 var(--ink),0 4px 0 var(--ink),-4px 0 0 var(--ink),4px 0 0 var(--ink),inset 0 -5px 0 #d9b98a;margin:4px}
+button:hover{background:#fff}
+button:active{transform:translateY(2px)}
+button:focus-visible{outline:4px solid var(--sun);outline-offset:4px}
+button.hot{background:var(--red);color:#fff;box-shadow:0 -4px 0 var(--ink),0 4px 0 var(--ink),-4px 0 0 var(--ink),4px 0 0 var(--ink),inset 0 -5px 0 #9c1626}
+#hud{position:absolute;top:0;left:0;right:0;padding:10px 12px;display:flex;justify-content:center;pointer-events:none}
+.sb{display:flex;align-items:stretch;background:var(--ink);box-shadow:0 0 0 4px var(--ink);font-size:20px}
+.sb>*{padding:5px 10px;display:flex;align-items:center;gap:8px}
+.sb .nm{background:var(--cream);color:var(--ink);white-space:nowrap}
+.sb i{width:12px;height:18px;display:block;box-shadow:0 0 0 2px var(--ink)}
+.sb b{font:16px/1 var(--big);color:#fff;white-space:nowrap}
+#clk{font:12px/1 var(--big);color:var(--sun);min-width:58px;justify-content:center}
+#corner{position:absolute;right:8px;top:8px;display:flex}
+#corner button{min-width:44px;padding:4px 10px;font-size:19px}
+#pw{position:absolute;left:0;right:0;bottom:0;padding:0 14px 12px;display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,190px);gap:14px;align-items:end;pointer-events:none}
+.pb{font-size:19px;line-height:1.2;text-shadow:2px 2px 0 var(--ink)}
+.pb div{height:14px;background:var(--ink);padding:3px;margin-top:3px}
+.pb em{font-style:normal}#corner{gap:6px}
+.pb span{display:block;height:100%;width:0;background:var(--sun)}
+.pb.full span{background:var(--red);animation:bl .3s steps(2) infinite}
+@keyframes bl{50%{background:#fff}}
+.pb:last-child{text-align:right}.pb:last-child span{margin-left:auto}
+#say{justify-self:center;background:var(--ink);padding:5px 12px;text-align:center;font-size:21px}
+#say:empty{visibility:hidden}
+#ban{position:absolute;left:0;right:0;top:32%;text-align:center;pointer-events:none;font:clamp(28px,9vw,84px)/1.1 var(--big);color:#fff;text-shadow:0 .08em 0 var(--red),0 .16em 0 var(--ink),.05em 0 0 var(--ink),-.05em 0 0 var(--ink),0 -.05em 0 var(--ink)}
+#ban small{display:block;font:400 clamp(22px,4vw,38px)/1.2 'Jersey 15',monospace;margin-top:.7em;text-shadow:3px 3px 0 var(--ink),-2px 0 0 var(--ink),0 -2px 0 var(--ink)}
+#ban.go{animation:pop .35s steps(6)}
+@keyframes pop{0%{transform:scale(2.4);opacity:0}70%{transform:scale(.9)}}
+#scr{position:absolute;inset:0;overflow:auto;touch-action:pan-y;display:flex;padding:20px 16px}
+#scr.dim{background:#2a1033d9;padding-top:76px}
+#in{margin:auto;width:100%;max-width:860px;text-align:center}
+h1{font:clamp(34px,8.6vw,82px)/1.12 var(--big);margin:0 0 .3em;color:var(--sun);text-shadow:0 .07em 0 #ef7d1a,0 .14em 0 var(--red),0 .22em 0 var(--ink),.05em .05em 0 var(--ink),-.05em .05em 0 var(--ink),0 -.05em 0 var(--ink)}
+h2{font:clamp(18px,4vw,30px)/1.3 var(--big);margin:0 0 16px;color:var(--sun);text-shadow:0 4px 0 var(--ink)}
+p{margin:8px auto;max-width:62ch}
+.lead{display:inline-block;background:var(--ink);padding:5px 14px;font-size:24px}
+.menu{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:20px auto}
+.menu button{font-size:26px;padding:10px 24px}
+.teams{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:6px 4px 16px}
+.teams button{margin:0;padding:8px 4px 10px;line-height:1.15;font-size:21px}
+.teams canvas{width:60px;height:72px;margin:0 auto 2px}
+.teams button.on{background:var(--sun)}
+.info{background:var(--ink);padding:12px 16px;margin:0 4px 14px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px 24px;text-align:left}
+.info strong{color:var(--sun);font-size:27px}
+.st{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:center;gap:8px}
+.st div{height:12px;background:#54305f}.st span{display:block;height:100%;background:var(--mint)}
+.seg{display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.seg button.on{background:var(--mint)}
+.br{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0;text-align:left;align-items:center}
+.br h3{margin:0 0 6px;font-size:22px;color:var(--mint)}
+.mt{background:var(--cream);color:var(--ink);margin-bottom:10px;padding:5px 9px;font-size:20px}
+.mt.me{background:var(--sun)}
+.mt div{display:flex;justify-content:space-between;gap:6px}.mt .l{opacity:.5}
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:left}
+.how>div{background:var(--ink);padding:12px 16px}.how h3{margin:0 0 6px;color:var(--mint);font-size:25px}
+.how p{margin:5px 0}
+kbd{font:inherit;background:var(--cream);color:var(--ink);padding:0 7px;box-shadow:0 3px 0 #c79f68;margin-right:3px}
+.res{font:clamp(34px,9vw,64px)/1.2 var(--big);margin:10px 0}
+.tb{display:grid;grid-template-columns:1fr auto 1fr;gap:4px 18px;max-width:420px;margin:10px auto;background:var(--ink);padding:12px}
+small{font-size:inherit;display:block}.tg{font-weight:400;color:var(--ink);padding:0 7px;text-shadow:none;white-space:nowrap}
+.tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 18px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;background:var(--ink);padding:10px 16px;margin-bottom:16px;text-align:left}.top strong{font-size:28px;color:var(--sun)}.top b{font:400 25px/1 'Jersey 15',monospace;color:var(--mint)}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}.road div{background:#54305f;padding:8px 6px;line-height:1.1;font-size:19px}.road .ok{background:var(--mint);color:var(--ink)}.road .now{background:var(--sun);color:var(--ink)}.road span{display:block;font-size:18px}
+.sq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:left;margin:16px 0}.pc{background:var(--ink);padding:12px 14px;display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 12px}.pc canvas{width:60px;height:72px}.pc p{margin:2px 0}.pc>div:last-child{grid-column:1/-1}
+.up{display:grid;grid-template-columns:76px minmax(0,1fr) 104px;gap:10px;align-items:center;margin-top:6px}.up .v{height:14px;background:#54305f}.up .v span{display:block;height:100%;background:var(--mint)}.up button{padding:2px 6px;font-size:20px;margin:3px}
+button:disabled{opacity:.45;cursor:default}input{font:inherit;font-size:26px;background:#fff;color:var(--ink);border:4px solid var(--ink);padding:8px 12px;width:min(320px,100%);text-align:center;user-select:text;-webkit-user-select:text}input:focus-visible{outline:4px solid var(--sun)}
+.kit{padding:6px 12px}.kit canvas{width:50px;height:60px}.seg .on{background:var(--sun)}.pay{color:var(--mint);font-size:24px}
+@media(max-width:620px){.sq{grid-template-columns:minmax(0,1fr)}.road{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#touch{position:absolute;inset:auto 0 0 0;height:230px;touch-action:none}
+#joy{position:absolute;left:0;top:0;bottom:0;width:50%}
+#joy i{position:absolute;width:110px;height:110px;left:26px;bottom:52px;background:#fff1d033;box-shadow:0 0 0 4px #fff1d066}
+#joy b{position:absolute;width:50px;height:50px;left:56px;bottom:82px;background:var(--cream);box-shadow:0 0 0 4px var(--ink)}
+.tk{position:absolute;margin:0;width:84px;height:72px;padding:0;touch-action:none;font-size:25px}
+@media(max-width:620px){#scr{padding-top:72px}.teams{gap:12px 10px}.teams canvas{width:45px;height:54px}.teams button{font-size:18px}.info,.how{grid-template-columns:minmax(0,1fr)}.br{grid-template-columns:minmax(0,1fr)}#hud{padding-top:60px}.sb{font-size:18px}.sb>*{padding:4px 7px}#pw{grid-template-columns:1fr 1fr}#say{grid-column:1/3;grid-row:1}}
+@media(max-height:480px){#in h1{font-size:36px}.menu{margin:10px auto}}
+@media(prefers-reduced-motion:reduce){#ban.go,.pb.full span{animation:none}}
+</style></head><body>
+<canvas id="cv" aria-label="Futbol sahası"></canvas>
+<div id="hud" hidden><div class="sb"><div class="nm"><i id="c0"></i><span id="n0"></span></div><b id="sc">0-0</b><div class="nm"><span id="n1"></span><i id="c1"></i></div><div id="clk">0'</div></div></div>
+<div id="pw" hidden><div class="pb" id="p0"><small></small><em></em><div><span></span></div></div><div id="say" aria-live="polite"></div><div class="pb" id="p1"><small></small><em></em><div><span></span></div></div></div>
+<div id="ban"></div>
+<div id="touch" hidden><div id="joy"><i></i><b></b></div>
+<button class="tk hot" data-a="shoot" style="right:20px;bottom:34px">Şut</button><button class="tk" data-a="pass" style="right:122px;bottom:20px">Pas</button><button class="tk" data-a="sprint" style="right:92px;bottom:112px">Depar</button></div>
+<div id="scr"><div id="in"></div></div>
+<div id="corner"><button id="mute">Ses</button><button id="pause" hidden>Dur</button></div>
+<script src="veri.js"></script><script src="cizim.js"></script><script src="ses.js"></script><script src="mac.js"></script><script src="ekran.js"></script><script src="kariyer.js"></script>
+</body></html>
