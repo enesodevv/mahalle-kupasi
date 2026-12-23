@@ -3,16 +3,17 @@
 <title>Mahalle Kupası</title>
 <meta name="claude:search" content="Mahalle Kupası is a Turkish pixel-art arcade football (soccer) game played in the browser. Pick one of eight teams named after neighbourhood shops and trades, pass, tackle, curl charged shots and fire super shots in a career with upgrades, transfers and boss matches, a 5-a-side cup, penalty shootouts, daily tasks, a quick match or a local two-player game. Bright retro stadium look with power-ups, replays and a pitch-invading cat; similar in spirit to Sensible Soccer and Nintendo World Cup.">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="theme-color" content="#2a1033"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mahalle Kupası">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Press+Start+2P&display=swap">
 <style>
 :root{color-scheme:dark;--ink:#2a1033;--red:#e0302e;--cream:#fff1d0;--mint:#7be0b0;--sun:#ffd23f;--big:'Press Start 2P',monospace}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;margin:0;overflow:hidden;background:var(--ink);color:var(--cream);font:400 21px/1.25 'Jersey 15',ui-monospace,monospace;user-select:none;-webkit-user-select:none;touch-action:none}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--ink);color:var(--cream);font:400 21px/1.25 'Jersey 15',ui-monospace,monospace;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%;overscroll-behavior:none;touch-action:none}
 canvas{image-rendering:pixelated;display:block}
 #cv{position:absolute;left:0;top:0}
 [hidden]{display:none!important}
 button{font:inherit;color:var(--ink);background:var(--cream);border:0;min-height:44px;padding:8px 18px;cursor:pointer;box-shadow:0 -4px 0 var(--ink),0 4px 0 var(--ink),-4px 0 0 var(--ink),4px 0 0 var(--ink),inset 0 -5px 0 #d9b98a;margin:4px}
-button:hover{background:#fff}
+@media(hover:hover){button:hover{background:#fff}}
 button:active{transform:translateY(2px)}
 button:focus-visible{outline:4px solid var(--sun);outline-offset:4px}
 button.hot{background:var(--red);color:#fff;box-shadow:0 -4px 0 var(--ink),0 4px 0 var(--ink),-4px 0 0 var(--ink),4px 0 0 var(--ink),inset 0 -5px 0 #9c1626}
@@ -87,6 +88,8 @@ button:disabled{opacity:.45;cursor:default}input{font:inherit;font-size:26px;bac
 #joy b{position:absolute;width:50px;height:50px;left:56px;bottom:82px;background:var(--cream);box-shadow:0 0 0 4px var(--ink)}
 .tk{position:absolute;margin:0;width:84px;height:72px;padding:0;touch-action:none;font-size:25px}
 @media(max-width:620px){#scr{padding-top:72px}.teams{gap:12px 10px}.teams canvas{width:45px;height:54px}.teams button{font-size:18px}.info,.how{grid-template-columns:minmax(0,1fr)}.br{grid-template-columns:minmax(0,1fr)}#hud{padding-top:60px}.sb{font-size:18px}.sb>*{padding:4px 7px}#pw{grid-template-columns:1fr 1fr}#say{grid-column:1/3;grid-row:1}}
+@media(max-width:620px),(max-height:480px){.dim #in>.menu:last-child{position:sticky;bottom:-20px;z-index:2;margin:0 -16px -20px;padding:12px 16px 16px;background:#2a1033f2;gap:6px}.dim #in>.menu:last-child button{font-size:22px;padding:8px 13px}}
+@media(orientation:landscape){.tk{opacity:.58;width:80px;height:64px}.tk:active{opacity:1}#joy b{opacity:.72}}
 @media(max-height:480px){#in h1{font-size:36px}.menu{margin:10px auto}}
 @media(prefers-reduced-motion:reduce){#ban.go,.pb.full span{animation:none}}
 </style></head><body>

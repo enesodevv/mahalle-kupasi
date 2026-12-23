@@ -2,7 +2,7 @@
 let AC=null,mg=null,crowdG=null,muted=false,quiet=true,musT=0,musI=0,musOn=true;
 try{muted=localStorage.ll_mute==='1'}catch(e){}
 let NB=null;
-function audioOn(){if(AC){if(AC.state==='suspended')AC.resume().catch(()=>{});return}
+function audioOn(){if(AC){if(AC.state!=='running')AC.resume().catch(()=>{});return}
  const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C();mg=AC.createGain();mg.gain.value=muted?0:.5;mg.connect(AC.destination);
  NB=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
  const n=AC.createBufferSource();n.buffer=NB;n.loop=true;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=700;f.Q.value=.5;crowdG=AC.createGain();crowdG.gain.value=0;n.connect(f).connect(crowdG).connect(mg);n.start()}
