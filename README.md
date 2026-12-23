@@ -18,7 +18,7 @@ Sonra tarayıcıda `http://localhost:8437` adresini aç.
 - **Kupa:** Sekiz takımlı eleme.
 - **Penaltılar:** Beş atış, eşitlikte seri. Şut tuşuyla vurulur, yukarı/aşağı ile kurtarılır.
 - **Günlük görevler:** Her gün yenilenen üç görev, ödülü kariyer parası.
-- **Hızlı maç** ve aynı klavyede **2 kişilik**.
+- **Hızlı maç**.
 
 ## Tuşlar
 
